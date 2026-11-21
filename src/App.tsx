@@ -156,6 +156,7 @@ import { PropietarioFacturaList } from "./pages/propietario-facturas";
 import { PropietarioUnidadList } from "./pages/propietario-unidades";
 import { InquilinoDeuda } from "./pages/inquilino-deuda";
 import { InquilinoFacturaList } from "./pages/inquilino-facturas";
+import { InquilinoContratoList } from "./pages/inquilino-contratos";
 import { PropietarioTransferenciaList } from "./pages/propietario-transferencias";
 import { SolicitudTransferenciaList, SolicitudesIcon } from "./pages/solicitudes-transferencia";
 
@@ -614,6 +615,14 @@ function App() {
                   },
                 },
                 {
+                  name: "inquilino/contratos",
+                  list: "/inquilino/contratos",
+                  meta: {
+                    label: "Mis contratos",
+                    icon: <FileTextOutlined />,
+                  },
+                },
+                {
                   // Nombre = path del endpoint (/api/propietario/gastos):
                   // el data provider usa `resource` tal cual como URL, ver
                   // providers/data.ts. Solo lista + aprobar/rechazar, sin
@@ -950,6 +959,7 @@ function App() {
                     }
                   >
                     <Route path="facturas" element={<InquilinoFacturaList />} />
+                    <Route path="contratos" element={<InquilinoContratoList />} />
                   </Route>
                   <Route path="*" element={<ErrorComponent />} />
                 </Route>
