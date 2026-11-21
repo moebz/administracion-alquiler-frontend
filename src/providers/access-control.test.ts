@@ -121,6 +121,11 @@ describe("requiredPermission", () => {
     expect(requiredPermission("propietario/unidades", "list")).toBe("unidades.ver_propias");
   });
 
+  it("resuelve Mi deuda y Mis facturas del portal del inquilino a su permiso propio", () => {
+    expect(requiredPermission("inquilino/deuda", "list")).toBe("cargos.ver_propios");
+    expect(requiredPermission("inquilino/facturas-venta", "list")).toBe("facturas.ver_propias");
+  });
+
   it("resuelve la lista de solicitudes de transferencia del panel interno a rendiciones.ver", () => {
     expect(requiredPermission("solicitudes-transferencia", "list")).toBe("rendiciones.ver");
   });
@@ -246,6 +251,19 @@ describe("canAccessResource", () => {
     expect(canAccessResource(["unidades.ver_propias", "acceso.propietario"], "propietario/unidades", "list")).toBe(true);
     expect(canAccessResource(["unidades.ver_propias", "acceso.administrador"], "propietario/unidades", "list")).toBe(false);
     expect(canAccessResource(["acceso.propietario"], "propietario/unidades", "list")).toBe(false);
+  });
+
+  it("Mi deuda y Mis facturas son de la seccion inquilino y piden su permiso propio", () => {
+    const pantallas = [
+      { resource: "inquilino/deuda", permiso: "cargos.ver_propios" },
+      { resource: "inquilino/facturas-venta", permiso: "facturas.ver_propias" },
+    ];
+
+    for (const { resource, permiso } of pantallas) {
+      expect(canAccessResource([permiso, "acceso.inquilino"], resource, "list")).toBe(true);
+      expect(canAccessResource([permiso, "acceso.propietario"], resource, "list")).toBe(false);
+      expect(canAccessResource(["acceso.inquilino"], resource, "list")).toBe(false);
+    }
   });
 
   it("las solicitudes de transferencia son del panel interno y piden poder ver las rendiciones", () => {

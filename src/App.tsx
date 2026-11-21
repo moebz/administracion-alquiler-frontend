@@ -154,15 +154,21 @@ import { PropietarioCuentaShow } from "./pages/propietario-cuenta";
 import { PropietarioRendicionList } from "./pages/propietario-rendiciones";
 import { PropietarioFacturaList } from "./pages/propietario-facturas";
 import { PropietarioUnidadList } from "./pages/propietario-unidades";
+import { InquilinoDeuda } from "./pages/inquilino-deuda";
+import { InquilinoFacturaList } from "./pages/inquilino-facturas";
 import { PropietarioTransferenciaList } from "./pages/propietario-transferencias";
 import { SolicitudTransferenciaList, SolicitudesIcon } from "./pages/solicitudes-transferencia";
 
-// Home de cada sección. El administrador ve el dashboard y el propietario con cuenta_corriente.ver_propia su inicio; el resto, el home de prueba.
+// Home de cada sección. El administrador ve el dashboard, el propietario con cuenta_corriente.ver_propia su inicio y el inquilino con cargos.ver_propios su deuda; el resto, el home de prueba.
 const HomeDeSeccion = ({ section }: { section: Section }) => {
   const { data: identity } = useGetIdentity<Identity>();
 
   if (section === "propietario" && identity?.permissions.includes("cuenta_corriente.ver_propia")) {
     return <PropietarioInicio />;
+  }
+
+  if (section === "inquilino" && identity?.permissions.includes("cargos.ver_propios")) {
+    return <InquilinoDeuda />;
   }
 
   if (section === "administrador") {
@@ -590,6 +596,24 @@ function App() {
                   },
                 },
                 {
+                  // Inicio del inquilino: la ruta /inquilino/home muestra InquilinoDeuda (ver HomeDeSeccion).
+                  // El nombre es la ruta de su endpoint (/api/inquilino/deuda).
+                  name: "inquilino/deuda",
+                  list: "/inquilino/home",
+                  meta: {
+                    label: "Mi deuda",
+                    icon: <WalletOutlined />,
+                  },
+                },
+                {
+                  name: "inquilino/facturas-venta",
+                  list: "/inquilino/facturas",
+                  meta: {
+                    label: "Mis facturas",
+                    icon: <FileDoneOutlined />,
+                  },
+                },
+                {
                   // Nombre = path del endpoint (/api/propietario/gastos):
                   // el data provider usa `resource` tal cual como URL, ver
                   // providers/data.ts. Solo lista + aprobar/rechazar, sin
@@ -914,6 +938,18 @@ function App() {
                     <Route path="facturas" element={<PropietarioFacturaList />} />
                     <Route path="transferencias" element={<PropietarioTransferenciaList />} />
                     <Route path="gastos" element={<GastoAprobacionList />} />
+                  </Route>
+                  <Route
+                    path="/inquilino"
+                    element={
+                      <SectionRoute section="inquilino">
+                        <CanAccess fallback={<ErrorComponent />}>
+                          <Outlet />
+                        </CanAccess>
+                      </SectionRoute>
+                    }
+                  >
+                    <Route path="facturas" element={<InquilinoFacturaList />} />
                   </Route>
                   <Route path="*" element={<ErrorComponent />} />
                 </Route>

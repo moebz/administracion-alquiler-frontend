@@ -42,6 +42,8 @@ const FIXED_PERMISSION: Record<string, string> = {
   "propietario/facturas-venta": "cuenta_corriente.ver_propia",
   "propietario/transferencias": "cuenta_corriente.ver_propia",
   "propietario/unidades": "unidades.ver_propias",
+  "inquilino/deuda": "cargos.ver_propios",
+  "inquilino/facturas-venta": "facturas.ver_propias",
 };
 
 // Resources con `meta.parent: "catalogos"` en App.tsx. ThemedSider (ver
@@ -75,6 +77,8 @@ const RESOURCE_SECTION: Record<string, Section> = {
   "propietario/facturas-venta": "propietario",
   "propietario/transferencias": "propietario",
   "propietario/unidades": "propietario",
+  "inquilino/deuda": "inquilino",
+  "inquilino/facturas-venta": "inquilino",
 };
 
 const ACTION_SUFFIX: Record<string, string> = {
