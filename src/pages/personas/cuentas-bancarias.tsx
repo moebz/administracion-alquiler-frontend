@@ -11,6 +11,8 @@ import type { PersonaCuentaBancariaRow } from "./types";
 
 const PERMISO_GESTIONAR = "personas.cuentas_bancarias.gestionar";
 
+const CAMPOS_FORM = ["banco_id", "tipo_cuenta", "numero_cuenta", "titular"];
+
 type NuevaCuenta = {
   banco_id: number;
   tipo_cuenta: TipoCuenta;
@@ -66,9 +68,14 @@ export const PersonaCuentasBancarias = ({
       .json<{ message?: string; errors?: Record<string, string[]> }>()
       .catch(() => null);
     if (response.status === 422 && body?.errors) {
+      // Mostrar cada error en su campo del formulario.
       form.setFields(
         Object.entries(body.errors).map(([name, errors]) => ({ name: name as keyof NuevaCuenta, errors })),
       );
+      // Avisar con un mensaje los errores de campos que el formulario no tiene, para que ninguno quede invisible.
+      Object.entries(body.errors)
+        .filter(([name]) => !CAMPOS_FORM.includes(name))
+        .forEach(([, errors]) => message.error(errors[0]));
       return;
     }
     message.error(body?.message ?? "No se pudo agregar la cuenta bancaria.");
@@ -181,11 +188,10 @@ export const PersonaCuentasBancarias = ({
               >
                 Es la misma persona
               </Checkbox>
-              {!esTitular && (
-                <Form.Item name="titular" noStyle rules={[{ required: true }, { max: 150 }]}>
-                  <Input />
-                </Form.Item>
-              )}
+              {/* Oculto en vez de desmontado: un campo desmontado no entra en los values del submit. */}
+              <Form.Item name="titular" noStyle hidden={esTitular} rules={[{ required: true }, { max: 150 }]}>
+                <Input />
+              </Form.Item>
             </Space>
           </Form.Item>
         </Form>
