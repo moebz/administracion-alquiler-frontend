@@ -4,7 +4,7 @@ import type { ContratoDelInquilino } from "./types";
 const FORMATO_FECHA = "DD/MM/YYYY";
 
 /** Arma la fecha de fin del contrato en DD/MM/YYYY, aclarando si termina por una rescisión. */
-export const armarTextoDeFin = (contrato: ContratoDelInquilino): string => {
+export const armarTextoDeFin = (contrato: Pick<ContratoDelInquilino, "fecha_fin" | "rescindido">): string => {
   const fecha = dayjs(contrato.fecha_fin).format(FORMATO_FECHA);
 
   // Rescindido: termina antes de lo firmado, en la fecha de rescisión.

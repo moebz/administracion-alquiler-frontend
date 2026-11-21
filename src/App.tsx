@@ -154,6 +154,7 @@ import { PropietarioCuentaShow } from "./pages/propietario-cuenta";
 import { PropietarioRendicionList } from "./pages/propietario-rendiciones";
 import { PropietarioFacturaList } from "./pages/propietario-facturas";
 import { PropietarioUnidadList } from "./pages/propietario-unidades";
+import { PropietarioContratoList } from "./pages/propietario-contratos";
 import { InquilinoDeuda } from "./pages/inquilino-deuda";
 import { InquilinoFacturaList } from "./pages/inquilino-facturas";
 import { InquilinoContratoList } from "./pages/inquilino-contratos";
@@ -572,6 +573,14 @@ function App() {
                   },
                 },
                 {
+                  name: "propietario/contratos",
+                  list: "/propietario/contratos",
+                  meta: {
+                    label: "Mis contratos",
+                    icon: <FileTextOutlined />,
+                  },
+                },
+                {
                   name: "propietario/rendiciones",
                   list: "/propietario/rendiciones",
                   show: "/propietario/rendiciones/show/:id",
@@ -940,6 +949,7 @@ function App() {
                   >
                     <Route path="cuenta" element={<PropietarioCuentaShow />} />
                     <Route path="unidades" element={<PropietarioUnidadList />} />
+                    <Route path="contratos" element={<PropietarioContratoList />} />
                     <Route path="rendiciones">
                       <Route index element={<PropietarioRendicionList />} />
                       <Route path="show/:id" element={<RendicionShow prefijoPdf="propietario/" />} />

@@ -121,6 +121,10 @@ describe("requiredPermission", () => {
     expect(requiredPermission("propietario/unidades", "list")).toBe("unidades.ver_propias");
   });
 
+  it("resuelve Mis contratos del portal del propietario a contratos_alquiler.ver_propios", () => {
+    expect(requiredPermission("propietario/contratos", "list")).toBe("contratos_alquiler.ver_propios");
+  });
+
   it("resuelve Mi deuda, Mis facturas y Mis contratos del portal del inquilino a su permiso propio", () => {
     expect(requiredPermission("inquilino/deuda", "list")).toBe("cargos.ver_propios");
     expect(requiredPermission("inquilino/facturas-venta", "list")).toBe("facturas.ver_propias");
@@ -252,6 +256,12 @@ describe("canAccessResource", () => {
     expect(canAccessResource(["unidades.ver_propias", "acceso.propietario"], "propietario/unidades", "list")).toBe(true);
     expect(canAccessResource(["unidades.ver_propias", "acceso.administrador"], "propietario/unidades", "list")).toBe(false);
     expect(canAccessResource(["acceso.propietario"], "propietario/unidades", "list")).toBe(false);
+  });
+
+  it("Mis contratos es de la seccion propietario y pide contratos_alquiler.ver_propios", () => {
+    expect(canAccessResource(["contratos_alquiler.ver_propios", "acceso.propietario"], "propietario/contratos", "list")).toBe(true);
+    expect(canAccessResource(["contratos_alquiler.ver_propios", "acceso.administrador"], "propietario/contratos", "list")).toBe(false);
+    expect(canAccessResource(["acceso.propietario"], "propietario/contratos", "list")).toBe(false);
   });
 
   it("Mi deuda, Mis facturas y Mis contratos son de la seccion inquilino y piden su permiso propio", () => {
