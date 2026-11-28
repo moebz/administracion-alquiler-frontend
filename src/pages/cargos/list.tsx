@@ -16,6 +16,7 @@ import { puedeCorregirMonto } from "./correccion";
 import { MontoSegunProveedorTag } from "./monto-segun-proveedor-tag";
 import { buildFiltrosCargos, FILTROS_CARGOS_INICIALES } from "./filtros";
 import { CobrarModal } from "../cobros/cobrar-modal";
+import { GENERAR_CARGOS_MANUAL_HABILITADO } from "../../providers/constants";
 import { GenerarCargosModal } from "./generar-cargos-modal";
 import { ReapuntarCargoModal } from "./reapuntar-cargo-modal";
 import {
@@ -50,7 +51,7 @@ export const CargoList = () => {
   const { message, modal } = App.useApp();
   const navigate = useNavigate();
   const { data: permissions } = usePermissions<string[]>({});
-  const puedeGenerar = permissions?.includes("cargos.generar") ?? false;
+  const puedeGenerar = GENERAR_CARGOS_MANUAL_HABILITADO && (permissions?.includes("cargos.generar") ?? false);
   const puedeCrear = permissions?.includes("cargos.crear") ?? false;
   const puedeAnular = permissions?.includes("cargos.anular") ?? false;
   const puedeReapuntar = permissions?.includes("cargos.reapuntar") ?? false;
@@ -284,7 +285,7 @@ export const CargoList = () => {
       )}
       {viendoHistorial && <CorreccionesModal cargo={viendoHistorial} onClose={() => setViendoHistorial(null)} />}
       {cobrando && contratoParam > 0 && <CobrarModal contratoId={contratoParam} onClose={() => setCobrando(false)} />}
-      {generando && (
+      {puedeGenerar && generando && (
         <GenerarCargosModal
           onClose={() => setGenerando(false)}
           onSuccess={() => {
