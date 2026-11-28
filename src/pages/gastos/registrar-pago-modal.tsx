@@ -124,7 +124,7 @@ export const RegistrarPagoModal = ({
       okText="Registrar"
       cancelText="Cancelar"
       confirmLoading={guardando}
-      width={720}
+      width={900}
     >
       <Descriptions column={2} size="small" style={{ marginBottom: 16 }}>
         <Descriptions.Item label="Gasto">{gasto.descripcion}</Descriptions.Item>

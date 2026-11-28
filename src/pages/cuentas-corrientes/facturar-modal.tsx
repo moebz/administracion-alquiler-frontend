@@ -40,7 +40,7 @@ export const FacturarModal = ({ propietarioId, onClose, onFacturada }: Props) =>
   return (
     <Modal
       open
-      width={720}
+      width={900}
       title="Facturar al propietario"
       okText="Facturar"
       cancelText="Cancelar"

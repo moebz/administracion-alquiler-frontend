@@ -132,7 +132,7 @@ export const TransferirModal = ({ propietarioId, onClose, onTransferida }: Props
   return (
     <Modal
       open
-      width={720}
+      width={900}
       title="Transferir al propietario"
       okText="Transferir"
       cancelText="Cancelar"
