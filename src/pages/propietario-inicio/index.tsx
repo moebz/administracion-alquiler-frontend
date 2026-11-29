@@ -95,12 +95,13 @@ export const PropietarioInicio = () => {
       <Row gutter={[16, 16]}>
         <Col xs={24} md={8}>
           <Space direction="vertical" size={16} style={{ width: "100%" }}>
-            <Card
-              loading={cargando}
-              title="Disponible para pedir"
-              extra={
-                puedeSolicitar && (
-                  // Si no se puede pedir, el tooltip dice por qué.
+            <Card loading={cargando} title="Disponible para pedir">
+              <Statistic value={inicio ? formatMonto(inicio.disponible) : undefined} />
+              <Typography.Text type="secondary">Incluye lo que venció hasta hoy, rendido o no.</Typography.Text>
+              {/* El botón va debajo del saldo y no en el encabezado, donde le quitaba lugar al título y lo cortaba. */}
+              {puedeSolicitar && (
+                <div style={{ marginTop: 12 }}>
+                  {/* Si no se puede pedir, el tooltip dice por qué. */}
                   <Tooltip title={motivoSinPedir}>
                     <span>
                       <Button type="primary" disabled={cargando || motivoSinPedir !== undefined} onClick={() => setSolicitando(true)}>
@@ -108,11 +109,8 @@ export const PropietarioInicio = () => {
                       </Button>
                     </span>
                   </Tooltip>
-                )
-              }
-            >
-              <Statistic value={inicio ? formatMonto(inicio.disponible) : undefined} />
-              <Typography.Text type="secondary">Incluye lo que venció hasta hoy, rendido o no.</Typography.Text>
+                </div>
+              )}
             </Card>
 
             {/* La última solicitud: solo si ya pidió alguna. */}
