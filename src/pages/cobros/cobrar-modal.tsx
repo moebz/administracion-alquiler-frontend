@@ -13,6 +13,7 @@ import { kyInstance } from "../../providers/data";
 import { formatMonto } from "../../utils/monto";
 import { CARGO_TIPO_LABEL } from "../cargos/types";
 import { cubiertoPorFila, repartirCredito } from "./imputacion";
+import { getMotivoCobroDeshabilitado } from "./motivo-cobro";
 import type { MedioPagoRow } from "../medios-pago/types";
 import type { PersonaCuentaBancariaRow } from "../personas/types";
 import type { CobroRow, CobroSinCobroRespuesta, CobroVistaPrevia, CobroVistaPreviaItem, PuntoExpedicionOpcion } from "./types";
@@ -231,6 +232,7 @@ export const CobrarModal = ({ contratoId, onClose }: { contratoId: number; onClo
   };
 
   const totalCobrable = totalACobrar > 0 && totalACobrar <= maximo;
+  const motivoSinCobrar = getMotivoCobroDeshabilitado(totalACobrar, maximo, cargando);
 
   return (
     <Modal
@@ -243,6 +245,17 @@ export const CobrarModal = ({ contratoId, onClose }: { contratoId: number; onClo
       confirmLoading={guardando}
       okButtonProps={{ disabled: cargando || !totalCobrable }}
       width={820}
+      // Si no se puede cobrar por el total, el tooltip dice por qué.
+      footer={(_, { OkBtn, CancelBtn }) => (
+        <>
+          <CancelBtn />
+          <Tooltip title={motivoSinCobrar}>
+            <span>
+              <OkBtn />
+            </span>
+          </Tooltip>
+        </>
+      )}
     >
       <Descriptions column={2} size="small" style={{ marginBottom: 16 }}>
         <Descriptions.Item label="Inquilino">{vistaPrevia?.contrato.inquilino.nombre ?? "—"}</Descriptions.Item>
@@ -481,13 +494,13 @@ export const CobrarModal = ({ contratoId, onClose }: { contratoId: number; onClo
                     const medio = (medioPagoQuery.data?.data ?? []).find((m) => m.id === medioId);
 
                     return (
-                      <Row key={field.key} gutter={[8, 8]} align="middle">
+                      <Row key={field.key} gutter={[8, 8]} align="top">
                         <Col xs={24} md={6}>
                           <Form.Item
                             {...field}
                             name={[field.name, "medio_pago_id"]}
-                            rules={[{ required: true, message: "Medio" }]}
-                            noStyle
+                            rules={[{ required: true, message: "Elegí el medio de pago" }]}
+                            style={{ marginBottom: 0 }}
                           >
                             <Select {...medioPagoSelectProps} options={mediosPagoOptions} placeholder="Medio" style={{ width: "100%" }} />
                           </Form.Item>
@@ -496,14 +509,14 @@ export const CobrarModal = ({ contratoId, onClose }: { contratoId: number; onClo
                           <Form.Item
                             {...field}
                             name={[field.name, "fondo_id"]}
-                            rules={[{ required: true, message: "Fondo" }]}
-                            noStyle
+                            rules={[{ required: true, message: "Elegí el fondo" }]}
+                            style={{ marginBottom: 0 }}
                           >
                             <Select {...fondoSelectProps} placeholder="Fondo" style={{ width: "100%" }} />
                           </Form.Item>
                         </Col>
                         <Col xs={24} md={6}>
-                          <Form.Item {...field} name={[field.name, "monto"]} rules={[{ required: true, message: "Monto" }]} noStyle>
+                          <Form.Item {...field} name={[field.name, "monto"]} rules={[{ required: true, message: "Ingresá el monto" }]} style={{ marginBottom: 0 }}>
                             <MontoInput style={{ width: "100%" }} />
                           </Form.Item>
                         </Col>
@@ -511,8 +524,8 @@ export const CobrarModal = ({ contratoId, onClose }: { contratoId: number; onClo
                           <Form.Item
                             {...field}
                             name={[field.name, "nro_comprobante"]}
-                            rules={medio?.requiere_datos_bancarios ? [{ required: true, message: "Comprobante" }] : []}
-                            noStyle
+                            rules={medio?.requiere_datos_bancarios ? [{ required: true, message: "Ingresá el número de comprobante" }] : []}
+                            style={{ marginBottom: 0 }}
                           >
                             <Input placeholder="N° comprobante" style={{ width: "100%" }} />
                           </Form.Item>
