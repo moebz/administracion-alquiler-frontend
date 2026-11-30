@@ -30,6 +30,10 @@ const throwOnFailedGet = async (request: Request, _options: unknown, response: R
 export const { dataProvider: baseDataProvider, kyInstance } = createSimpleRestDataProvider({
   apiURL: API_URL,
   kyOptions: {
+    // Sin reintentos de ky: un error tirado por `throwOnFailedGet` no es un
+    // `HTTPError` y ky lo reintentaría como si fuera una falla de red. Los
+    // reintentos de las consultas los decide React Query (`shouldRetryQuery`).
+    retry: 0,
     hooks: {
       beforeRequest: [
         (request) => {

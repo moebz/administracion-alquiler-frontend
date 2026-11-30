@@ -70,6 +70,7 @@ import { SectionRoute } from "./components/section-route";
 import { RoleBasedIndex } from "./components/role-based-index";
 import type { Identity } from "./providers/identity";
 import { SECTIONS, type Section } from "./providers/sections";
+import { shouldRetryQuery } from "./providers/query-retry";
 import { UserCreate, UserEdit } from "./pages/users";
 import {
   PersonaList,
@@ -735,6 +736,13 @@ function App() {
                 // @refinedev/antd) en vez de `breadcrumb={false}` en cada
                 // page.
                 breadcrumb: false,
+                // Sin reintentar los 4xx (ej. 404 de un registro que no
+                // existe), para que el aviso aparezca enseguida.
+                reactQuery: {
+                  clientConfig: {
+                    defaultOptions: { queries: { retry: shouldRetryQuery } },
+                  },
+                },
               }}
             >
               <Routes>
