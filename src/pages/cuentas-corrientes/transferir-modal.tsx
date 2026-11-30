@@ -5,7 +5,6 @@ import { Alert, App, Checkbox, Col, DatePicker, Descriptions, Flex, Form, Input,
 import dayjs from "dayjs";
 import { SectionDivider } from "../../components/section-divider";
 import { SectionRow } from "../../components/section-row";
-import { extractErrorMessage } from "../../providers/auth";
 import { kyInstance } from "../../providers/data";
 import { formatMonto } from "../../utils/monto";
 import { ValoresFormList, type ValorFormulario } from "../pagos-proveedor/valores-form-list";
@@ -126,7 +125,8 @@ export const TransferirModal = ({ propietarioId, onClose, onTransferida }: Props
       );
       return;
     }
-    message.error(await extractErrorMessage(response, "No se pudo registrar la transferencia."));
+    // Mostrar el mensaje del servidor (el body ya se leyó arriba y no se puede leer de nuevo), o uno genérico si no vino.
+    message.error(body?.message ?? "No se pudo registrar la transferencia.");
   };
 
   return (

@@ -4,7 +4,6 @@ import { Alert, App, Col, DatePicker, Descriptions, Form, Input, Modal, Typograp
 import dayjs from "dayjs";
 import { SectionDivider } from "../../components/section-divider";
 import { SectionRow } from "../../components/section-row";
-import { extractErrorMessage } from "../../providers/auth";
 import { kyInstance } from "../../providers/data";
 import { totalesFactura } from "../../utils/factura";
 import { formatMonto } from "../../utils/monto";
@@ -72,7 +71,8 @@ export const RegistrarNdModal = ({
       );
       return;
     }
-    message.error(await extractErrorMessage(response, "No se pudo registrar la ND."));
+    // Mostrar el mensaje del servidor (el body ya se leyó arriba y no se puede leer de nuevo), o uno genérico si no vino.
+    message.error(body?.message ?? "No se pudo registrar la ND.");
   };
 
   // Avisar qué pasa con los cargos: uno por línea, o ninguno si el gasto no genera o su contrato fue anulado.

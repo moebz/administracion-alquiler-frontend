@@ -5,7 +5,6 @@ import dayjs from "dayjs";
 import { MontoInput } from "../../components/monto-input";
 import { SectionDivider } from "../../components/section-divider";
 import { SectionRow } from "../../components/section-row";
-import { extractErrorMessage } from "../../providers/auth";
 import { kyInstance } from "../../providers/data";
 import { formatMonto } from "../../utils/monto";
 
@@ -106,7 +105,8 @@ export const RegistrarNcModal = ({
       if (deLineas.length > 0) message.error(deLineas.map(([, errors]) => errors.join(" ")).join(" "));
       return;
     }
-    message.error(await extractErrorMessage(response, "No se pudo registrar la NC."));
+    // Mostrar el mensaje del servidor (el body ya se leyó arriba y no se puede leer de nuevo), o uno genérico si no vino.
+    message.error(body?.message ?? "No se pudo registrar la NC.");
   };
 
   return (

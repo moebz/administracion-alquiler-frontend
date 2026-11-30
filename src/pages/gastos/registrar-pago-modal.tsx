@@ -3,7 +3,6 @@ import { useList, useOne, usePermissions } from "@refinedev/core";
 import { App, Button, Col, DatePicker, Descriptions, Flex, Form, Input, Modal, Row, Space, Table, Typography } from "antd";
 import { BankOutlined, CalendarOutlined, FileTextOutlined, WalletOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
-import { extractErrorMessage } from "../../providers/auth";
 import { kyInstance } from "../../providers/data";
 import { MontoInput } from "../../components/monto-input";
 import { SectionDivider } from "../../components/section-divider";
@@ -112,7 +111,8 @@ export const RegistrarPagoModal = ({
       );
       return;
     }
-    message.error(await extractErrorMessage(response, "No se pudo registrar el pago."));
+    // Mostrar el mensaje del servidor (el body ya se leyó arriba y no se puede leer de nuevo), o uno genérico si no vino.
+    message.error(body?.message ?? "No se pudo registrar el pago.");
   };
 
   return (

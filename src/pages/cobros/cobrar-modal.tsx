@@ -8,7 +8,6 @@ import { Link, useNavigate } from "react-router";
 import { MontoInput } from "../../components/monto-input";
 import { SectionDivider } from "../../components/section-divider";
 import { SectionRow } from "../../components/section-row";
-import { extractErrorMessage } from "../../providers/auth";
 import { kyInstance } from "../../providers/data";
 import { formatMonto } from "../../utils/monto";
 import { CARGO_TIPO_LABEL } from "../cargos/types";
@@ -228,7 +227,8 @@ export const CobrarModal = ({ contratoId, onClose }: { contratoId: number; onClo
       );
       return;
     }
-    message.error(await extractErrorMessage(response, "No se pudo registrar el cobro."));
+    // Mostrar el mensaje del servidor (el body ya se leyó arriba y no se puede leer de nuevo), o uno genérico si no vino.
+    message.error(body?.message ?? "No se pudo registrar el cobro.");
   };
 
   const totalCobrable = totalACobrar > 0 && totalACobrar <= maximo;

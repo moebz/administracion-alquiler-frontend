@@ -3,7 +3,6 @@ import { UnorderedListOutlined } from "@ant-design/icons";
 import { Alert, App, Button, Descriptions, Form, Input, Modal, Table, Tag } from "antd";
 import { MontoInput } from "../../components/monto-input";
 import { SectionDivider } from "../../components/section-divider";
-import { extractErrorMessage } from "../../providers/auth";
 import { kyInstance } from "../../providers/data";
 import { formatMonto } from "../../utils/monto";
 import { repartirNotaCredito } from "./nota-credito";
@@ -71,7 +70,8 @@ export const EmitirNcModal = ({
       if (deLineas.length > 0) message.error(deLineas.map(([, errors]) => errors.join(" ")).join(" "));
       return;
     }
-    message.error(await extractErrorMessage(response, "No se pudo emitir la NC."));
+    // Mostrar el mensaje del servidor (el body ya se leyó arriba y no se puede leer de nuevo), o uno genérico si no vino.
+    message.error(body?.message ?? "No se pudo emitir la NC.");
   };
 
   return (
