@@ -7,6 +7,7 @@ import dayjs from "dayjs";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { extractErrorMessage } from "../../providers/auth";
 import { kyInstance } from "../../providers/data";
+import { getFilteredId } from "../../utils/filtros";
 import { formatMonto } from "../../utils/monto";
 import { CargoListFilters } from "./cargo-list-filters";
 import { CargoMarcaTag } from "./cargo-marca-tag";
@@ -44,7 +45,7 @@ export const CargoList = () => {
     ...(todosLosEstados ? { estados: [] } : {}),
   };
 
-  const { tableProps, tableQuery, setFilters } = useTable<CargoRow>({
+  const { tableProps, tableQuery, filters, setFilters } = useTable<CargoRow>({
     syncWithLocation: true,
     filters: { initial: buildFiltrosCargos(filtrosIniciales) },
   });
@@ -53,6 +54,16 @@ export const CargoList = () => {
   const { data: permissions } = usePermissions<string[]>({});
   const puedeGenerar = GENERAR_CARGOS_MANUAL_HABILITADO && (permissions?.includes("cargos.generar") ?? false);
   const puedeCrear = permissions?.includes("cargos.crear") ?? false;
+  // Abrir Nuevo cargo con el contrato ya elegido si la lista está filtrada por uno (ej. desde "Ver cargos" de la unidad).
+  const contratoFiltrado = getFilteredId(filters, "contrato_id");
+  const crearCargo = () => {
+    // Pasar el contrato del filtro, si hay; si no, abrir el formulario vacío.
+    if (contratoFiltrado) {
+      navigate(`/administrador/cargos/create?contrato_id=${contratoFiltrado}`);
+      return;
+    }
+    navigate("/administrador/cargos/create");
+  };
   const puedeAnular = permissions?.includes("cargos.anular") ?? false;
   const puedeReapuntar = permissions?.includes("cargos.reapuntar") ?? false;
   // Cobrar emite la factura (consume numeración del timbrado), así que exige los dos permisos.
@@ -119,7 +130,7 @@ export const CargoList = () => {
           {puedeCobrar && contratoParam > 0 && <Button onClick={() => setCobrando(true)}>Cobrar</Button>}
           {puedeGenerar && <Button onClick={() => setGenerando(true)}>Generar cargos</Button>}
           {puedeCrear && (
-            <Button type="primary" onClick={() => navigate("/administrador/cargos/create")}>
+            <Button type="primary" onClick={crearCargo}>
               Nuevo cargo
             </Button>
           )}

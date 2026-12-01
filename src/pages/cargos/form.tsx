@@ -26,6 +26,8 @@ export const CargoForm = ({ formProps }: { formProps: FormProps }) => {
     optionLabel: (contrato) =>
       `${contrato.inquilino.nombre} — ${contrato.unidad.bloque.edificio.nombre} - ${contrato.unidad.bloque.nombre} - ${contrato.unidad.numero} (${CONTRATO_ALQUILER_ESTADO_LABEL[contrato.estado]})`,
     optionValue: "id",
+    // Sin esto, el contrato preelegido (desde "Ver cargos") puede quedar sin nombre si no está entre las opciones cargadas.
+    defaultValue: formProps.initialValues?.contrato_id,
   });
 
   // Al propietario se le carga en una unidad (no en un contrato): el select muestra de quién es.
