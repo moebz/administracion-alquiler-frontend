@@ -5,6 +5,7 @@ import { CheckCircleOutlined, StopOutlined } from "@ant-design/icons";
 import { ActiveFilterSwitch } from "../../components/active-filter-switch";
 import { kyInstance } from "../../providers/data";
 import { extractErrorMessage } from "../../providers/auth";
+import { getFilteredId } from "../../utils/filtros";
 import type { BloqueRow } from "./types";
 
 export const BloqueList = () => {
@@ -28,6 +29,11 @@ export const BloqueList = () => {
       },
     });
 
+  // Abrir Crear con el edificio ya elegido si el listado está filtrado por uno (ej. desde "Ver bloques").
+  const edificioId = getFilteredId(filters, "edificio_id");
+  const crearEnEdificio = () =>
+    go({ to: { resource: "bloques", action: "create" }, query: { edificio_id: edificioId } });
+
   const showInactive = !filters.some((filter) => "field" in filter && filter.field === "is_active");
   const toggleShowInactive = (checked: boolean) =>
     setFilters(checked ? [] : [{ field: "is_active", operator: "eq", value: true }], "replace");
@@ -45,6 +51,7 @@ export const BloqueList = () => {
 
   return (
     <List
+      createButtonProps={edificioId ? { onClick: crearEnEdificio } : undefined}
       headerButtons={({ defaultButtons }) => (
         <>
           <ActiveFilterSwitch checked={showInactive} onChange={toggleShowInactive} />

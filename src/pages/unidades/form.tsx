@@ -17,9 +17,9 @@ type UnidadFormProps = {
 export const UnidadForm = ({ formProps }: UnidadFormProps) => {
   const [edificioId, setEdificioId] = useState<number>();
 
-  // En Editar, la unidad ya tiene un bloque (y por lo tanto un edificio):
-  // precarga el select de Edificio con eso. En Crear, `bloqueInicial` es
-  // undefined y este efecto no hace nada.
+  // Precargar el select de Edificio con el del bloque inicial: en Editar, el
+  // de la unidad; en Crear, el que vino en la URL desde "Ver unidades" (puede
+  // llegar después del primer render). Si no hay, el efecto no hace nada.
   const bloqueInicial = formProps.initialValues?.bloque;
   useEffect(() => {
     if (bloqueInicial?.edificio_id && edificioId === undefined) {

@@ -1,9 +1,11 @@
 import { EditButton, List, ShowButton, useTable } from "@refinedev/antd";
+import { useGo } from "@refinedev/core";
 import { App, Button, Space, Table, Tag, Tooltip } from "antd";
 import { CheckCircleOutlined, StopOutlined } from "@ant-design/icons";
 import { ActiveFilterSwitch } from "../../components/active-filter-switch";
 import { kyInstance } from "../../providers/data";
 import { extractErrorMessage } from "../../providers/auth";
+import { getFilteredId } from "../../utils/filtros";
 import { OcupacionTag } from "./ocupacion-tag";
 import { UNIDAD_ESTADO_COLOR, UNIDAD_ESTADO_LABEL, type UnidadRow } from "./types";
 
@@ -15,6 +17,14 @@ export const UnidadList = () => {
     },
   });
   const { message, modal } = App.useApp();
+  const go = useGo();
+
+  // Abrir Crear con el edificio o el bloque ya elegido si el listado está filtrado por uno
+  // (ej. desde "Ver unidades" de un edificio o de un bloque).
+  const edificioId = getFilteredId(filters, "edificio_id");
+  const bloqueId = getFilteredId(filters, "bloque_id");
+  const crearEnUbicacion = () =>
+    go({ to: { resource: "unidades", action: "create" }, query: { edificio_id: edificioId, bloque_id: bloqueId } });
 
   const showInactive = !filters.some((filter) => "field" in filter && filter.field === "is_active");
   const toggleShowInactive = (checked: boolean) => {
@@ -35,6 +45,7 @@ export const UnidadList = () => {
 
   return (
     <List
+      createButtonProps={edificioId || bloqueId ? { onClick: crearEnUbicacion } : undefined}
       headerButtons={({ defaultButtons }) => (
         <>
           <ActiveFilterSwitch checked={showInactive} onChange={toggleShowInactive} />
