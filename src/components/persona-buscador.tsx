@@ -25,6 +25,8 @@ type Props = {
 export const PersonaBuscador = ({ form }: Props) => {
   const { selectProps: tipoIdentificacionSelectProps } = useSelect({
     resource: "tipos-identificacion",
+    // Pedir la lista entera: el backend de tipos-identificacion pagina si recibe _start/_end.
+    pagination: { mode: "off" },
     optionLabel: "nombre",
     optionValue: "id",
   });

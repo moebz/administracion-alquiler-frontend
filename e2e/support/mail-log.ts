@@ -23,8 +23,9 @@ export const getLatestUpdatePasswordLink = async (email: string): Promise<string
   const content = await readFile(LOG_PATH, "utf-8");
 
   const encodedEmail = encodeURIComponent(email);
+  // Cortar el link en corchetes y paréntesis: el mail es markdown y el log lo trae como `[texto](url)` o `url](url)`.
   const pattern = new RegExp(
-    `https?:\\/\\/[^\\s"]+\\/update-password\\?token=[^&\\s"]+&email=${encodedEmail}`,
+    `https?:\\/\\/[^\\s"()\\[\\]]+\\/update-password\\?token=[^&\\s"()\\[\\]]+&email=${encodedEmail}`,
     "g",
   );
 

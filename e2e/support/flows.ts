@@ -42,3 +42,29 @@ export const createAndActivateUser = async (
 
   return { user, password };
 };
+
+/**
+ * Elige una opción del Select de antd que está abierto. Busca en el dropdown
+ * visible y no por `role="option"`: antd agrega además una lista oculta con
+ * ese rol (para lectores de pantalla) que nunca se puede clickear.
+ */
+export const chooseSelectOption = async (page: Page, title?: string): Promise<void> => {
+  const options = page.locator(".ant-select-dropdown:visible .ant-select-item-option");
+  // Sin título, elegir la primera opción.
+  if (title === undefined) {
+    await options.first().click();
+    return;
+  }
+  // Con título, elegir la opción que lo tiene (antd lo pone en el atributo `title`).
+  await options.and(page.locator(`[title="${title}"]`)).click();
+};
+
+/**
+ * Filtra el listado de personas con su buscador (nombre, documento o email),
+ * para que la fila buscada aparezca aunque no esté en la primera página.
+ */
+export const searchPersonaInList = async (page: Page, text: string): Promise<void> => {
+  const search = page.getByPlaceholder("Buscar por nombre, documento o email");
+  await search.fill(text);
+  await search.press("Enter");
+};

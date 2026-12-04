@@ -44,6 +44,8 @@ test.describe("invitacion y recuperacion de contrasena", () => {
     await page.goto("/forgot-password");
     await page.getByLabel("Email").fill(user.email);
     await page.getByRole("button", { name: "Enviar instrucciones" }).click();
+    // Esperar la confirmación: aparece cuando el backend ya escribió el mail en el log; si no, se leería el link de la invitación, ya usado.
+    await expect(page.getByText(/te enviamos un link para elegir tu contraseña/i)).toBeVisible();
 
     const recoveryLink = await getLatestUpdatePasswordLink(user.email);
     const newPassword = "Password-Recuperada-456";
@@ -62,8 +64,9 @@ test.describe("invitacion y recuperacion de contrasena", () => {
   test("un link invalido muestra un error claro", async ({ page }) => {
     await page.goto("/update-password?token=token-invalido&email=nadie@inmova.test");
 
-    await page.getByLabel("Nueva contraseña", { exact: true }).fill("cualquier-password-123");
-    await page.getByLabel("Confirmar nueva contraseña").fill("cualquier-password-123");
+    // Usar una contraseña que cumpla la regla de complejidad, para que el formulario llegue a mandar el link.
+    await page.getByLabel("Nueva contraseña", { exact: true }).fill("Cualquier-Password-123");
+    await page.getByLabel("Confirmar nueva contraseña").fill("Cualquier-Password-123");
     await page.getByRole("button", { name: "Actualizar" }).click();
 
     await expect(page.getByText(/link no es válido o venció/i)).toBeVisible();

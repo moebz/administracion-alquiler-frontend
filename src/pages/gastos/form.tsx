@@ -46,6 +46,8 @@ export const GastoForm = ({ formProps, mostrarRequiereAprobacion, onBloqueadoCha
 
   const { selectProps: rubroSelectProps } = useSelect({
     resource: "rubros",
+    // Pedir la lista entera: el backend de rubros pagina si recibe _start/_end.
+    pagination: { mode: "off" },
     optionLabel: "nombre",
     optionValue: "id",
     filters: [{ field: "is_active", operator: "eq", value: true }],

@@ -43,6 +43,8 @@ export const PersonaCuentasBancarias = ({
 
   const { selectProps: bancoSelectProps } = useSelect({
     resource: "bancos",
+    // Pedir la lista entera: el backend de bancos pagina si recibe _start/_end.
+    pagination: { mode: "off" },
     optionLabel: "nombre",
     optionValue: "id",
     filters: [{ field: "is_active", operator: "eq", value: true }],

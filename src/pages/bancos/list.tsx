@@ -7,7 +7,7 @@ import { extractErrorMessage } from "../../providers/auth";
 import type { BancoRow } from "./types";
 
 export const BancoList = () => {
-  const { tableProps, tableQuery, filters, setFilters } = useTable<BancoRow>({
+  const { tableProps, tableQuery, filters, setFilters, setCurrentPage } = useTable<BancoRow>({
     syncWithLocation: true,
     filters: {
       initial: [{ field: "is_active", operator: "eq", value: true }],
@@ -16,8 +16,11 @@ export const BancoList = () => {
   const { message, modal } = App.useApp();
 
   const showInactive = !filters.some((filter) => "field" in filter && filter.field === "is_active");
-  const toggleShowInactive = (checked: boolean) =>
+  const toggleShowInactive = (checked: boolean) => {
+    // Volver a la página 1: con el otro filtro, la página actual puede quedar vacía.
+    setCurrentPage(1);
     setFilters(checked ? [] : [{ field: "is_active", operator: "eq", value: true }], "replace");
+  };
 
   const toggleActive = async (record: BancoRow) => {
     const action = record.is_active ? "deactivate" : "activate";

@@ -18,6 +18,8 @@ type PersonaFormProps = {
 export const PersonaForm = ({ formProps }: PersonaFormProps) => {
   const { selectProps: tipoIdentificacionSelectProps } = useSelect({
     resource: "tipos-identificacion",
+    // Pedir la lista entera: el backend de tipos-identificacion pagina si recibe _start/_end.
+    pagination: { mode: "off" },
     optionLabel: "nombre",
     optionValue: "id",
     defaultValue: formProps.initialValues?.tipo_identificacion_id,
@@ -25,6 +27,8 @@ export const PersonaForm = ({ formProps }: PersonaFormProps) => {
 
   const { selectProps: ciudadSelectProps } = useSelect({
     resource: "ciudades",
+    // Pedir la lista entera: el backend de ciudades pagina si recibe _start/_end.
+    pagination: { mode: "off" },
     optionLabel: "nombre",
     optionValue: "id",
     filters: [{ field: "is_active", operator: "eq", value: true }],

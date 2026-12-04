@@ -25,6 +25,8 @@ export const TimbradoForm = ({ formProps, esEdicion }: TimbradoFormProps) => {
     optionLabel: "codigo_completo",
     optionValue: "id",
     filters: [{ field: "is_active", operator: "eq", value: true }],
+    // Pedir la lista entera: el backend de puntos-expedicion pagina si recibe _start/_end.
+    pagination: { mode: "off" },
     defaultValue: formProps.initialValues?.rangos?.map((rango: TimbradoRangoRow) => rango.punto_expedicion_id),
   });
 

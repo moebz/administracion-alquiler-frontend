@@ -1,0 +1,9 @@
+# Override de docker-compose.yml para correr el e2e: el backend escribe los
+# mails en storage/logs/laravel.log en vez de mandarlos por SMTP, porque los
+# tests leen de ahí el link de /update-password (e2e/support/mail-log.ts).
+# `environment` pisa lo que el backend toma de `env_file` (backend/.env), así
+# que backend/.env no se toca. Lo aplica e2e/correr-e2e.sh.
+services:
+  backend:
+    environment:
+      MAIL_MAILER: log

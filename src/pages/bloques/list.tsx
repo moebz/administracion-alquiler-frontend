@@ -9,7 +9,7 @@ import { getFilteredId } from "../../utils/filtros";
 import type { BloqueRow } from "./types";
 
 export const BloqueList = () => {
-  const { tableProps, tableQuery, filters, setFilters } = useTable<BloqueRow>({
+  const { tableProps, tableQuery, filters, setFilters, setCurrentPage } = useTable<BloqueRow>({
     syncWithLocation: true,
     filters: {
       initial: [{ field: "is_active", operator: "eq", value: true }],
@@ -35,8 +35,11 @@ export const BloqueList = () => {
     go({ to: { resource: "bloques", action: "create" }, query: { edificio_id: edificioId } });
 
   const showInactive = !filters.some((filter) => "field" in filter && filter.field === "is_active");
-  const toggleShowInactive = (checked: boolean) =>
+  const toggleShowInactive = (checked: boolean) => {
+    // Volver a la página 1: con el otro filtro, la página actual puede quedar vacía.
+    setCurrentPage(1);
     setFilters(checked ? [] : [{ field: "is_active", operator: "eq", value: true }], "replace");
+  };
 
   const toggleActive = async (record: BloqueRow) => {
     const action = record.is_active ? "deactivate" : "activate";

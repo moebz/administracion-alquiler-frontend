@@ -10,6 +10,8 @@ export const ProveedorCreate = () => {
 
   const { selectProps: rubroSelectProps } = useSelect({
     resource: "rubros",
+    // Pedir la lista entera: el backend de rubros pagina si recibe _start/_end.
+    pagination: { mode: "off" },
     optionLabel: "nombre",
     optionValue: "id",
   });

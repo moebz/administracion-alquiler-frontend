@@ -45,7 +45,7 @@ export const PersonaUsuarioCell = ({ persona, onChanged }: { persona: PersonaRow
         <span>{usuario?.email ?? "—"}</span>
         {usuario && status === "invitado" && (
           <Tooltip title="Reenviar invitación">
-            <Button size="small" icon={<SendOutlined />} onClick={resendInvitation} />
+            <Button aria-label="Reenviar invitación" size="small" icon={<SendOutlined />} onClick={resendInvitation} />
           </Tooltip>
         )}
       </Space>
@@ -55,6 +55,7 @@ export const PersonaUsuarioCell = ({ persona, onChanged }: { persona: PersonaRow
           <>
             <Tooltip title="Editar cuenta">
               <Button
+                aria-label="Editar cuenta"
                 size="small"
                 icon={<EditOutlined />}
                 onClick={() => navigate(`/administrador/usuarios/edit/${usuario.id}`)}
@@ -62,6 +63,7 @@ export const PersonaUsuarioCell = ({ persona, onChanged }: { persona: PersonaRow
             </Tooltip>
             <Tooltip title={usuario.is_active ? "Desactivar cuenta" : "Activar cuenta"}>
               <Button
+                aria-label={usuario.is_active ? "Desactivar cuenta" : "Activar cuenta"}
                 size="small"
                 danger={usuario.is_active}
                 icon={usuario.is_active ? <StopOutlined /> : <CheckCircleOutlined />}
@@ -83,6 +85,7 @@ export const PersonaUsuarioCell = ({ persona, onChanged }: { persona: PersonaRow
         ) : (
           <Tooltip title="Crear cuenta">
             <Button
+              aria-label="Crear cuenta"
               size="small"
               icon={<UserAddOutlined />}
               onClick={() => navigate(`/administrador/usuarios/create?persona_id=${persona.id}`)}

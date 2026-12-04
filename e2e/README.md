@@ -1,23 +1,22 @@
 # E2E (Playwright)
 
 Tests de punta a punta contra la app real (frontend + backend + DB) — no
-contra mocks. **Nunca se corrieron todavía** (ver ARQUITECTURA.md,
-"Testing"): quedaron escritos y listos, pero hace falta
-correrlos manualmente al menos una vez para confirmar que los selectores
-(labels/textos de botones, inferidos leyendo el código de `@refinedev/antd`,
-no viéndolos renderizados) matchean pixel a pixel.
+contra mocks.
 
 ## Requisitos antes de correr
 
 1. **La app tiene que estar corriendo** — Playwright no la levanta (ver
    comentario en `playwright.config.ts`): ni `docker compose up` ni el setup
    nativo se arrancan solos. Levantala vos primero, como siempre.
-2. **`MAIL_MAILER=log` en el backend** (default del proyecto) — los tests que
-   pasan por invitación/recuperación de contraseña (`set-password.spec.ts`,
-   parte de `login.spec.ts`) leen el link directo de
-   `backend/storage/logs/laravel.log` en vez de un mail real (mismo mecanismo
-   manual que ya documenta PROGRESO.md, automatizado en
-   `e2e/support/mail-log.ts`).
+2. **Mail al log, no a Gmail** — los tests que pasan por invitación o
+   recuperación de contraseña (`set-password.spec.ts`, parte de
+   `login.spec.ts`) leen el link de `backend/storage/logs/laravel.log`
+   (`e2e/support/mail-log.ts`). En desarrollo el backend manda los mails por
+   SMTP de Gmail, así que `npm run test:e2e` (`e2e/correr-e2e.sh`) recrea el
+   backend con `MAIL_MAILER=log` (override `e2e/docker-compose.e2e.yml`, sin
+   tocar `backend/.env`), corre Playwright y al terminar, o si se corta,
+   lo recrea con su configuración normal. `npx playwright test` a secas no
+   hace ese cambio: con SMTP esos tests fallan y salen mails de verdad.
 3. **El `RoleSeeder` tiene que estar corrido** (`administrador@inmova.test`,
    `propietario@inmova.test`, etc.) — los tests lo asumen para loguearse como
    admin y armar datos de prueba vía API (`e2e/support/api.ts`).
@@ -37,7 +36,7 @@ pisá `PLAYWRIGHT_BASE_URL`/`PLAYWRIGHT_API_URL` con esos puertos.
 ## Correr
 
 ```bash
-npm run test:e2e            # headless, una corrida
+npm run test:e2e            # headless, una corrida, con el mail al log (acepta args de playwright: npm run test:e2e -- e2e/login.spec.ts)
 npx playwright test --ui    # modo interactivo, mejor para debuggear un fallo
 npx playwright show-report  # ver el último reporte HTML
 ```
@@ -50,6 +49,11 @@ npx playwright show-report  # ver el último reporte HTML
   usuario vía UI, activar/desactivar desde el listado.
 - `set-password.spec.ts`: invitación completa (admin crea → usuario activa →
   login), recuperación self-service ("olvidé mi contraseña"), link inválido.
+- `bancos-paginacion.spec.ts`: listado de bancos paginado en el servidor
+  (página 1 y 2 con el total del header) y selects de bancos que piden la
+  lista entera. Crea bancos de prueba y al final los desactiva.
+- `catalogos-paginacion.spec.ts`: el resto de los catálogos paginados piden
+  la primera página de 10 y reciben el total en `X-Total-Count`. No crea datos.
 
 Lo que **no** cubre a propósito: reenvío de invitación (cubierto ya por unit
 tests + los otros dos flujos que pasan por el mismo mecanismo), y no hay

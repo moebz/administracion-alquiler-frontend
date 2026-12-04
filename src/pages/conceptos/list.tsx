@@ -9,7 +9,7 @@ import { formatPorcentaje } from "../../utils/porcentaje";
 import type { ConceptoRow } from "./types";
 
 export const ConceptoList = () => {
-  const { tableProps, tableQuery, filters, setFilters } = useTable<ConceptoRow>({
+  const { tableProps, tableQuery, filters, setFilters, setCurrentPage } = useTable<ConceptoRow>({
     syncWithLocation: true,
     filters: {
       initial: [{ field: "is_active", operator: "eq", value: true }],
@@ -18,8 +18,11 @@ export const ConceptoList = () => {
   const { message, modal } = App.useApp();
 
   const showInactive = !filters.some((filter) => "field" in filter && filter.field === "is_active");
-  const toggleShowInactive = (checked: boolean) =>
+  const toggleShowInactive = (checked: boolean) => {
+    // Volver a la página 1: con el otro filtro, la página actual puede quedar vacía.
+    setCurrentPage(1);
     setFilters(checked ? [] : [{ field: "is_active", operator: "eq", value: true }], "replace");
+  };
 
   const toggleActive = async (record: ConceptoRow) => {
     const action = record.is_active ? "deactivate" : "activate";

@@ -28,6 +28,8 @@ export const ValoresFormList = ({ form, cuentaOptions, cuentaPlaceholder }: Prop
     optionLabel: "nombre",
     optionValue: "id",
     filters: [{ field: "is_active", operator: "eq", value: true }],
+    // Pedir la lista entera: el backend de medios-pago pagina si recibe _start/_end.
+    pagination: { mode: "off" },
   });
   // Sin cheques todavía (ver ARQUITECTURA.md, "Compras y pagos a proveedores").
   const mediosPagoOptions = (medioPagoQuery.data?.data ?? [])

@@ -29,6 +29,8 @@ export const UnidadForm = ({ formProps }: UnidadFormProps) => {
 
   const { selectProps: edificioSelectProps } = useSelect({
     resource: "edificios",
+    // Pedir la lista entera: el backend de edificios pagina si recibe _start/_end.
+    pagination: { mode: "off" },
     optionLabel: "nombre",
     optionValue: "id",
     filters: [{ field: "is_active", operator: "eq", value: true }],
@@ -37,6 +39,8 @@ export const UnidadForm = ({ formProps }: UnidadFormProps) => {
 
   const { selectProps: bloqueSelectProps } = useSelect({
     resource: "bloques",
+    // Pedir la lista entera: el backend de bloques pagina si recibe _start/_end.
+    pagination: { mode: "off" },
     optionLabel: "nombre",
     optionValue: "id",
     filters: [

@@ -40,6 +40,8 @@ export const CargoListFilters = ({
 
   const { selectProps: edificioSelectProps } = useSelect({
     resource: "edificios",
+    // Pedir la lista entera: el backend de edificios pagina si recibe _start/_end.
+    pagination: { mode: "off" },
     optionLabel: "nombre",
     optionValue: "id",
   });

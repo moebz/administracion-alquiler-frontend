@@ -7,7 +7,7 @@ import { extractErrorMessage } from "../../providers/auth";
 import type { RubroRow } from "./types";
 
 export const RubroList = () => {
-  const { tableProps, tableQuery, filters, setFilters } = useTable<RubroRow>({
+  const { tableProps, tableQuery, filters, setFilters, setCurrentPage } = useTable<RubroRow>({
     syncWithLocation: true,
     filters: {
       initial: [{ field: "is_active", operator: "eq", value: true }],
@@ -16,8 +16,11 @@ export const RubroList = () => {
   const { message, modal } = App.useApp();
 
   const showInactive = !filters.some((filter) => "field" in filter && filter.field === "is_active");
-  const toggleShowInactive = (checked: boolean) =>
+  const toggleShowInactive = (checked: boolean) => {
+    // Volver a la página 1: con el otro filtro, la página actual puede quedar vacía.
+    setCurrentPage(1);
     setFilters(checked ? [] : [{ field: "is_active", operator: "eq", value: true }], "replace");
+  };
 
   const toggleActive = async (record: RubroRow) => {
     const action = record.is_active ? "deactivate" : "activate";

@@ -17,6 +17,8 @@ type EdificioFormProps = {
 export const EdificioForm = ({ formProps }: EdificioFormProps) => {
   const { selectProps: ciudadSelectProps } = useSelect({
     resource: "ciudades",
+    // Pedir la lista entera: el backend de ciudades pagina si recibe _start/_end.
+    pagination: { mode: "off" },
     optionLabel: "nombre",
     optionValue: "id",
     filters: [{ field: "is_active", operator: "eq", value: true }],
@@ -25,6 +27,8 @@ export const EdificioForm = ({ formProps }: EdificioFormProps) => {
 
   const { selectProps: comodidadesSelectProps } = useSelect({
     resource: "comodidades",
+    // Pedir la lista entera: el backend de comodidades pagina si recibe _start/_end.
+    pagination: { mode: "off" },
     optionLabel: "nombre",
     optionValue: "id",
     filters: [{ field: "is_active", operator: "eq", value: true }],

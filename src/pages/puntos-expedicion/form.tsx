@@ -16,6 +16,8 @@ export const PuntoExpedicionForm = ({ formProps, codigoEditable }: PuntoExpedici
     optionLabel: (establecimiento) => `${establecimiento.codigo} - ${establecimiento.nombre}`,
     optionValue: "id",
     filters: [{ field: "is_active", operator: "eq", value: true }],
+    // Pedir la lista entera: el backend de establecimientos pagina si recibe _start/_end.
+    pagination: { mode: "off" },
     defaultValue: formProps.initialValues?.establecimiento_id,
   });
 

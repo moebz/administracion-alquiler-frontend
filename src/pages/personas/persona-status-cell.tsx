@@ -27,13 +27,14 @@ export const PersonaStatusCell = ({ persona, onChanged }: { persona: PersonaRow;
     <Space size={4} wrap>
       <Tag color={isActive ? "green" : "red"}>{isActive ? "Activa" : "Inactiva"}</Tag>
       <Tooltip title="Ver persona">
-        <ShowButton hideText size="small" recordItemId={persona.id} />
+        <ShowButton aria-label="Ver persona" hideText size="small" recordItemId={persona.id} />
       </Tooltip>
       <Tooltip title="Editar persona">
-        <EditButton hideText size="small" recordItemId={persona.id} />
+        <EditButton aria-label="Editar persona" hideText size="small" recordItemId={persona.id} />
       </Tooltip>
       <Tooltip title={isActive ? "Desactivar persona" : "Activar persona"}>
         <Button
+          aria-label={isActive ? "Desactivar persona" : "Activar persona"}
           size="small"
           danger={isActive}
           icon={isActive ? <StopOutlined /> : <CheckCircleOutlined />}
